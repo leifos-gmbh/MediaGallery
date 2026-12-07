@@ -1222,5 +1222,6 @@ class ilObjMediaGalleryGUI extends ilObjectPluginGUI
         $params = $this->http->request()->getQueryParams();
         $access = ilMediaGalleryFileAccess::getInstanceByGalleryId($this->object->getId());
         $access->create((int) $params['file_id'], $this->user->getId());
+        ilLPStatusWrapper::_updateStatus($this->object->getId(), $this->user->getId(), null, false, true);
     }
 }
