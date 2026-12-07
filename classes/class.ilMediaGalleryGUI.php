@@ -55,6 +55,7 @@ class ilMediaGalleryGUI
         $this->tpl->addCss(ilMediaGalleryPlugin::PLUGIN_PATH . "templates/xmg.css");
         $this->tpl->addCss(ilMediaGalleryPlugin::PLUGIN_PATH . "js/prettyphoto_3.1.6/css/prettyPhoto.css");
         $this->tpl->addJavascript(ilMediaGalleryPlugin::PLUGIN_PATH . "js/prettyphoto_3.1.6/js/jquery.prettyPhoto.js");
+        $this->tpl->addJavaScript(ilMediaGalleryPlugin::PLUGIN_PATH . "/js/recordFileAccess.js");
         $this->tpl->addJavascript(ilMediaGalleryPlugin::PLUGIN_PATH . "js/html5media-master/domready.js");
         $this->tpl->addJavascript(ilMediaGalleryPlugin::PLUGIN_PATH . "js/html5media-master/flowplayer.js");
         $this->tpl->addJavascript(ilMediaGalleryPlugin::PLUGIN_PATH . "js/html5media-master/html5media.js");
@@ -380,6 +381,7 @@ class ilMediaGalleryGUI
         $this->tpl->addCss(ilMediaGalleryPlugin::PLUGIN_PATH . "templates/xmg.css");
         $this->tpl->addCss(ilMediaGalleryPlugin::PLUGIN_PATH . "js/prettyphoto_3.1.6/css/prettyPhoto.css");
         $this->tpl->addJavascript(ilMediaGalleryPlugin::PLUGIN_PATH . "js/prettyphoto_3.1.6/js/jquery.prettyPhoto.js");
+        $this->tpl->addJavaScript(ilMediaGalleryPlugin::PLUGIN_PATH . "/js/recordFileAccess.js");
         $this->tpl->addJavascript(ilMediaGalleryPlugin::PLUGIN_PATH . "js/html5media-master/domready.js");
         $this->tpl->addJavascript(ilMediaGalleryPlugin::PLUGIN_PATH . "js/html5media-master/flowplayer.js");
         $this->tpl->addJavascript(ilMediaGalleryPlugin::PLUGIN_PATH . "js/html5media-master/html5media.js");
