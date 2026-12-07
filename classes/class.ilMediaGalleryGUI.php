@@ -55,6 +55,7 @@ class ilMediaGalleryGUI
         $this->tpl->addCss($this->plugin->getStyleSheetLocation("xmg.css"));
         $this->tpl->addCss($this->plugin->getDirectory() . "/js/prettyphoto_3.1.6/css/prettyPhoto.css");
         $this->tpl->addJavascript($this->plugin->getDirectory() . "/js/prettyphoto_3.1.6/js/jquery.prettyPhoto.js");
+        $this->tpl->addJavaScript($this->plugin->getDirectory() . "/js/recordFileAccess.js");
         $this->tpl->addJavascript($this->plugin->getDirectory() . "/js/html5media-master/domready.js");
         $this->tpl->addJavascript($this->plugin->getDirectory() . "/js/html5media-master/flowplayer.js");
         $this->tpl->addJavascript($this->plugin->getDirectory() . "/js/html5media-master/html5media.js");
@@ -363,7 +364,7 @@ class ilMediaGalleryGUI
         $tpl_element->setVariable('INLINE_SECTION', "oth" . $this->counter);
         $this->ctrl->setParameter($this->parent, 'id', $media_gallery_file->getId());
         $tpl_element->setVariable('URL_DOWNLOAD', $this->ctrl->getLinkTarget($this->parent, "downloadOther"));
-        $tpl_element->setVariable('URL_DOWNLOADICON', $this->plugin->getDirectory() . '/templates/images/download.png');
+        $tpl_element->setVariable('URL_DOWNLOADICON', ilMediaGalleryPlugin::PLUGIN_PATH . 'templates/images/download.png');
         $title = ilLegacyFormElementsUtil::prepareFormOutput(($media_gallery_file->getTitle()));
         $file_name = ilLegacyFormElementsUtil::prepareFormOutput(($media_gallery_file->getFilename()));
         $tpl_element->setVariable('ALT_THUMBNAIL', strlen($title) === 0 ? $file_name : $title);
@@ -380,6 +381,7 @@ class ilMediaGalleryGUI
         $this->tpl->addCss($this->plugin->getStyleSheetLocation("xmg.css"));
         $this->tpl->addCss($this->plugin->getDirectory() . "/js/prettyphoto_3.1.6/css/prettyPhoto.css");
         $this->tpl->addJavascript($this->plugin->getDirectory() . "/js/prettyphoto_3.1.6/js/jquery.prettyPhoto.js");
+        $this->tpl->addJavaScript($this->plugin->getDirectory() . "/js/recordFileAccess.js");
         $this->tpl->addJavascript($this->plugin->getDirectory() . "/js/html5media-master/domready.js");
         $this->tpl->addJavascript($this->plugin->getDirectory() . "/js/html5media-master/flowplayer.js");
         $this->tpl->addJavascript($this->plugin->getDirectory() . "/js/html5media-master/html5media.js");
@@ -429,7 +431,7 @@ class ilMediaGalleryGUI
     ): string {
         return str_replace(
             "?il_wac_token",
-            $media_gallery_file->getLocalFileName() . "?il_wac_token",
+            '/' . $media_gallery_file->getLocalFileName() . "?il_wac_token",
             ilWACSignedPath::signFile($media_gallery_file->getPath($location))
         );
     }

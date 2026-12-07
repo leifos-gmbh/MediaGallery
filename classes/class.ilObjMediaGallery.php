@@ -455,7 +455,7 @@ class ilObjMediaGallery extends ilObjectPlugin implements ilLPStatusPluginInterf
 
     public function getLPCompleted(): array
     {
-        if($this->getLearningProgressEnabled() == 0) {
+        if($this->getLearningProgressEnabled() === 0) {
             return [];
         }
         $file_access = ilMediaGalleryFileAccess::getInstanceByGalleryId($this->getId());
@@ -474,7 +474,7 @@ class ilObjMediaGallery extends ilObjectPlugin implements ilLPStatusPluginInterf
 
     public function getLPInProgress(): array
     {
-        if($this->getLearningProgressEnabled() == 0) {
+        if($this->getLearningProgressEnabled() === 0) {
             return [];
         }
         return $this->getUsersAttempted();
