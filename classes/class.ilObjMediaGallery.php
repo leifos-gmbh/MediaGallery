@@ -482,11 +482,11 @@ class ilObjMediaGallery extends ilObjectPlugin implements ilLPStatusPluginInterf
 
     public function getLPStatusForUser(int $a_user_id): int
     {
+        $users_completed = ilLPStatusWrapper::_getCompleted($this->getId());
+        if(in_array($a_user_id, $users_completed)) {
+            return ilLPStatus::LP_STATUS_COMPLETED_NUM;
+        }
         if(in_array($a_user_id, $this->getUsersAttempted())) {
-            $users_completed = ilLPStatusWrapper::_getCompleted($this->getId());
-            if(in_array($a_user_id, $users_completed)) {
-                return ilLPStatus::LP_STATUS_COMPLETED_NUM;
-            }
             return ilLPStatus::LP_STATUS_IN_PROGRESS_NUM;
         }
         return ilLPStatus::LP_STATUS_NOT_ATTEMPTED_NUM;
